@@ -1,359 +1,458 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web Monitoring Pupuk Subsidi TA 2027 — Sistem Manajemen & Penebusan Pupuk Bersubsidi</title>
-  <meta name="description" content="Solusi digital pengelolaan kuota, transaksi kios, dan pelaporan pupuk bersubsidi 2027 yang cepat, akurat, dan transparan.">
+  <title>Monitoring Pupuk Bersubsidi — Poktan Maju Bersama TA 2027</title>
+  <meta name="description" content="Cek kuota, pantau stok kios resmi, dan tebus pupuk bersubsidi secara cepat, transparan, dan tepat sasaran demi panen raya yang melimpah bersama Poktan Maju Bersama.">
   
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#1B4332',
+              dark: '#143326',
+              light: '#245741',
+            },
+            leaf: {
+              DEFAULT: '#2D6A4F',
+              bright: '#40916C',
+              soft: '#D8F3DC',
+            },
+            harvest: {
+              DEFAULT: '#D4A373',
+              gold: '#E9C46A',
+              hover: '#c69362',
+            },
+            cream: '#F8FAF9',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --primary: #065f46;       /* Forest Emerald */
-      --primary-hover: #047857;
-      --primary-light: #ecfdf5;
-      --accent: #d97706;        /* Warm Amber */
-      --dark: #0f172a;
-      --text: #334155;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --bg: #ffffff;
-      --bg-soft: #f8fafc;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      background-color: #F8FAF9;
+      color: #1F2937;
     }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Navbar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
+    .glass-nav {
+      background: rgba(248, 250, 249, 0.85);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(12px);
     }
-
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
+    .floating-card {
+      animation: float 4s ease-in-out infinite;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--dark);
-      text-decoration: none;
-    }
-
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      background: linear-gradient(135deg, #065f46, #10b981);
-      color: white;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-    }
-
-    .nav-btn {
-      background-color: var(--primary);
-      color: #ffffff;
-      padding: 10px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background-color: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 80px 0 72px;
-      background: radial-gradient(circle at top right, #ecfdf5 0%, #ffffff 55%);
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: var(--primary-light);
-      color: var(--primary);
-      border: 1px solid #a7f3d0;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      font-weight: 800;
-      color: var(--dark);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      max-width: 820px;
-      margin: 0 auto 20px;
-    }
-
-    .hero h1 span {
-      color: var(--primary);
-    }
-
-    .hero p {
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      color: var(--muted);
-      max-width: 640px;
-      margin: 0 auto 36px;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background-color: var(--primary);
-      color: #ffffff;
-      padding: 15px 32px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-      box-shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.35);
-      transition: all 0.25s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px -6px rgba(6, 95, 70, 0.45);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: #ffffff;
-      color: var(--dark);
-      border: 1px solid var(--border);
-      padding: 15px 28px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 1rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--bg-soft);
-      border-color: #cbd5e1;
-    }
-
-    /* Features Section */
-    .features {
-      padding: 72px 0;
-      background-color: var(--bg-soft);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 600px;
-      margin: 0 auto 48px;
-    }
-
-    .section-header h2 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: var(--dark);
-      margin-bottom: 10px;
-    }
-
-    .section-header p {
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
-    }
-
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 18px;
-    }
-
-    .card h3 {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    footer {
-      padding: 36px 0;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    footer .disclaimer {
-      max-width: 680px;
-      margin: 8px auto 0;
-      font-size: 0.8rem;
-      color: #94a3b8;
-    }
-
-    /* Mobile Tweaks */
-    @media (max-width: 640px) {
-      .hero {
-        padding: 56px 0 48px;
-      }
-      .btn-primary, .btn-secondary {
-        width: 100%;
-        justify-content: center;
-      }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
   </style>
 </head>
-<body>
+<body class="font-sans antialiased text-slate-800 bg-cream selection:bg-leaf-soft selection:text-forest">
 
-  <!-- Header / Navbar -->
-  <header>
-    <div class="container">
-      <nav>
-        <a href="#" class="brand">
-          <div class="brand-icon">🌱</div>
-          <span>Web Monitoring Pupuk Subsidi TA 2027</span>
+  <!-- 1. Navbar (Sticky & Glassmorphism) -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-emerald-900/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Poktan Maju Bersama -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-forest to-leaf-bright flex items-center justify-center shadow-md shadow-forest/20 group-hover:scale-105 transition-transform">
+            <!-- Ikon Daun/Padi Minimalis -->
+            <svg class="w-6 h-6 text-harvest-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20"/>
+              <path d="M12 18c-4.5-1-7-4.5-7-9 4.5 0 7 3.5 7 9Z"/>
+              <path d="M12 14c4.5-1 7-4.5 7-9-4.5 0-7 3.5-7 9Z"/>
+              <path d="M12 9c-3-1-5-3.5-5-6.5 3 0 5 2.5 5 6.5Z"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-lg leading-tight text-forest tracking-tight">Poktan Maju Bersama</span>
+            <span class="text-[11px] font-medium text-leaf-bright uppercase tracking-wider">Pupuk Bersubsidi TA 2027</span>
+          </div>
         </a>
-        <!-- Ganti https://script.google.com/macros/s/AKfycbxWpePM3SgQFrTt93siA3COF1mXR3rgv0J6Fi4mAQg/dev -->
-        <a href="https://script.google.com/macros/s/AKfycbxWpePM3SgQFrTt93siA3COF1mXR3rgv0J6Fi4mAQg/dev" class="nav-btn">Masuk</a>
-      </nav>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
+          <a href="#beranda" class="hover:text-forest transition-colors">Beranda</a>
+          <a href="#fitur" class="hover:text-forest transition-colors">Fitur</a>
+          <a href="#alur" class="hover:text-forest transition-colors">Alur Penyaluran</a>
+          <a href="#statistik" class="hover:text-forest transition-colors">Statistik</a>
+          <a href="#kios" class="hover:text-forest transition-colors">Kios Resmi</a>
+        </nav>
+
+        <!-- CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="https://script.google.com/macros/s/AKfycbxWpePM3SgQFrTt93siA3COF1mXR3rgv0J6Fi4mAQg/dev" class="inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-forest/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+            <span>Masuk Aplikasi</span>
+            <svg class="w-4 h-4 text-harvest-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="badge">● Sistem Digital Terintegrasi 2027</div>
-      <h1>Manajemen & Penebusan <span>Pupuk Bersubsidi</span> Lebih Cepat & Akurat</h1>
-      <p>Pantau alokasi kuota petani, catat transaksi penebusan kios, dan hasilkan laporan rekapitulasi secara otomatis dalam satu platform yang rapi dan mudah digunakan.</p>
-      
-      <div class="cta-group">
-        <!-- Ganti https://script.google.com/macros/s/AKfycbxWpePM3SgQFrTt93siA3COF1mXR3rgv0J6Fi4mAQg/dev -->
-        <a href="https://script.google.com/macros/s/AKfycbxWpePM3SgQFrTt93siA3COF1mXR3rgv0J6Fi4mAQg/dev" class="btn-primary">
-          Masuk ke Aplikasi
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-        <a href="#fitur" class="btn-secondary">Lihat Fitur Utama</a>
+  <!-- 2. Hero Section -->
+  <section id="beranda" class="relative min-h-[86vh] flex items-center overflow-hidden bg-forest">
+    <!-- Background Image: Hamparan Sawah Hijau & Irigasi -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80" 
+        alt="Hamparan sawah hijau subur dengan langit cerah dan irigasi lancar" 
+        class="w-full h-full object-cover object-center"
+      />
+      <!-- Overlay Gelap Tipis agar Teks Tajam & Elegan -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0F2A1E]/92 via-[#1B4332]/78 to-[#1B4332]/45"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Teks Hero -->
+        <div class="lg:col-span-7 text-left">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-harvest-gold px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-harvest-gold animate-pulse"></span>
+            Sistem Transparan &amp; Terintegrasi
+          </div>
+
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.12] tracking-tight mb-6">
+            Monitoring Pupuk Bersubsidi <span class="text-harvest-gold">Poktan Maju Bersama</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl mb-9">
+            Cek kuota, pantau stok kios resmi, dan tebus pupuk bersubsidi secara cepat, transparan, dan tepat sasaran demi panen raya yang melimpah.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="https://script.google.com/macros/s/AKfycbxWpePM3SgQFrTt93siA3COF1mXR3rgv0J6Fi4mAQg/dev" class="inline-flex items-center justify-center gap-2.5 bg-harvest-gold hover:bg-[#e0b857] text-forest font-heading font-bold text-base px-8 py-4 rounded-xl shadow-xl shadow-black/20 hover:-translate-y-0.5 transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              Cek Kuota Pupuk
+            </a>
+            <a href="#alur" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/35 text-white font-heading font-semibold text-base px-8 py-4 rounded-xl hover:-translate-y-0.5 transition-all">
+              Pelajari Alur
+            </a>
+          </div>
+        </div>
+
+        <!-- Elemen Mengambang (Floating Card): Ringkasan Status Distribusi -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="floating-card w-full max-w-sm bg-white/95 backdrop-blur-xl rounded-2xl p-6 shadow-2xl border border-white/60">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-leaf-bright">Status Distribusi TA 2027</p>
+                <h3 class="font-heading font-bold text-forest text-lg">Ringkasan Cepat</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-leaf-soft text-forest flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-leaf-bright"></span> Aktif
+              </span>
+            </div>
+
+            <div class="space-y-4">
+              <!-- Total Anggota -->
+              <div class="flex items-center justify-between bg-cream rounded-xl p-3.5 border border-emerald-900/5">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-leaf-soft text-forest flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                  </div>
+                  <span class="text-sm font-medium text-slate-600">Total Anggota</span>
+                </div>
+                <span class="font-heading font-extrabold text-forest text-lg">245 Petani</span>
+              </div>
+
+              <!-- Realisasi Penyaluran -->
+              <div class="bg-cream rounded-xl p-3.5 border border-emerald-900/5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-sm font-medium text-slate-600">Realisasi Penyaluran</span>
+                  <span class="font-heading font-extrabold text-leaf-bright text-lg">92%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-forest to-leaf-bright rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <!-- Stok Tersedia -->
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <div class="bg-emerald-50/80 border border-emerald-100 rounded-xl p-2.5 text-center">
+                  <p class="text-[11px] font-semibold text-slate-500">Urea</p>
+                  <p class="font-heading font-bold text-forest text-sm">18,4 Ton</p>
+                </div>
+                <div class="bg-emerald-50/80 border border-emerald-100 rounded-xl p-2.5 text-center">
+                  <p class="text-[11px] font-semibold text-slate-500">NPK</p>
+                  <p class="font-heading font-bold text-forest text-sm">14,2 Ton</p>
+                </div>
+                <div class="bg-amber-50/80 border border-amber-100 rounded-xl p-2.5 text-center">
+                  <p class="text-[11px] font-semibold text-slate-500">Organik</p>
+                  <p class="font-heading font-bold text-amber-800 text-sm">9,5 Ton</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Features Section -->
-  <section class="features" id="fitur">
-    <div class="container">
-      <div class="section-header">
-        <h2>Dirancang untuk Kemudahan di Lapangan</h2>
-        <p>Ringan diakses dari ponsel maupun komputer kios tanpa perlu instalasi rumit.</p>
+  <!-- 3. Bagian Statistik Ringkas (Impact Bar) -->
+  <section id="statistik" class="relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-lg shadow-emerald-950/5 border border-emerald-900/5 hover:-translate-y-1 transition-transform">
+        <p class="text-xs font-semibold uppercase tracking-wider text-leaf-bright mb-1">Petani Terdaftar</p>
+        <p class="font-heading text-3xl sm:text-4xl font-extrabold text-forest">245</p>
+        <p class="text-xs text-slate-500 mt-1">Aktif terverifikasi e-RDKK</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg shadow-emerald-950/5 border border-emerald-900/5 hover:-translate-y-1 transition-transform">
+        <p class="text-xs font-semibold uppercase tracking-wider text-leaf-bright mb-1">Luas Lahan Kelolaan</p>
+        <p class="font-heading text-3xl sm:text-4xl font-extrabold text-forest">186 <span class="text-lg font-bold text-slate-500">Ha</span></p>
+        <p class="text-xs text-slate-500 mt-1">Hamparan sawah irigasi teknis</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg shadow-emerald-950/5 border border-emerald-900/5 hover:-translate-y-1 transition-transform">
+        <p class="text-xs font-semibold uppercase tracking-wider text-leaf-bright mb-1">Penyaluran Tepat Sasaran</p>
+        <p class="font-heading text-3xl sm:text-4xl font-extrabold text-forest">98,5<span class="text-2xl">%</span></p>
+        <p class="text-xs text-slate-500 mt-1">Sesuai alokasi &amp; jadwal tanam</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-lg shadow-emerald-950/5 border border-emerald-900/5 hover:-translate-y-1 transition-transform">
+        <p class="text-xs font-semibold uppercase tracking-wider text-leaf-bright mb-1">Kios Mitra Resmi</p>
+        <p class="font-heading text-3xl sm:text-4xl font-extrabold text-forest">4</p>
+        <p class="text-xs text-slate-500 mt-1">Terhubung real-time dengan Poktan</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Bagian Fitur Utama (Grid 4 Kartu) -->
+  <section id="fitur" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-bold uppercase tracking-widest text-leaf-bright">Fitur Unggulan</span>
+      <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-forest mt-2 mb-4">Dirancang untuk Kemudahan Petani di Lapangan</h2>
+      <p class="text-slate-600 text-base sm:text-lg">Akses cepat dan ringan dari ponsel pintar maupun komputer kios tanpa perlu instalasi rumit.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Fitur 1 -->
+      <div class="group bg-white rounded-2xl p-7 border border-emerald-900/8 shadow-sm hover:shadow-xl hover:border-leaf-bright/30 hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-12 h-12 rounded-xl bg-leaf-soft text-forest flex items-center justify-center mb-5 group-hover:bg-forest group-hover:text-harvest-gold transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-lg text-forest mb-2">Cek Kuota Mandiri</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Periksa sisa alokasi pupuk Anda secara instan cukup dengan memasukkan NIK atau nomor Kartu Tani.</p>
       </div>
 
-      <div class="grid">
-        <div class="card">
-          <div class="card-icon">📊</div>
-          <h3>Cek Kuota Real-Time</h3>
-          <p>Verifikasi sisa alokasi pupuk per petani secara instan sebelum transaksi penebusan dicatat.</p>
+      <!-- Fitur 2 -->
+      <div class="group bg-white rounded-2xl p-7 border border-emerald-900/8 shadow-sm hover:shadow-xl hover:border-leaf-bright/30 hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-12 h-12 rounded-xl bg-leaf-soft text-forest flex items-center justify-center mb-5 group-hover:bg-forest group-hover:text-harvest-gold transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
         </div>
-        <div class="card">
-          <div class="card-icon">🧾</div>
-          <h3>Pencatatan Kios Rapi</h3>
-          <p>Minimalkan kesalahan input manual dan simpan riwayat distribusi secara terstruktur di cloud.</p>
+        <h3 class="font-heading font-bold text-lg text-forest mb-2">Pantau Stok Kios Real-Time</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Ketahui ketersediaan stok pupuk Urea, NPK, dan Organik di setiap kios resmi sebelum berangkat menebus.</p>
+      </div>
+
+      <!-- Fitur 3 -->
+      <div class="group bg-white rounded-2xl p-7 border border-emerald-900/8 shadow-sm hover:shadow-xl hover:border-leaf-bright/30 hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-12 h-12 rounded-xl bg-leaf-soft text-forest flex items-center justify-center mb-5 group-hover:bg-forest group-hover:text-harvest-gold transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         </div>
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3>Rekap Laporan Otomatis</h3>
-          <p>Data transaksi langsung terhubung ke spreadsheet untuk memudahkan evaluasi dan pelaporan berkala.</p>
+        <h3 class="font-heading font-bold text-lg text-forest mb-2">Penebusan Digital &amp; Riwayat</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Setiap transaksi tercatat transparan dan dapat ditelusuri kembali melalui bukti digital yang sah dan rapi.</p>
+      </div>
+
+      <!-- Fitur 4 -->
+      <div class="group bg-white rounded-2xl p-7 border border-emerald-900/8 shadow-sm hover:shadow-xl hover:border-leaf-bright/30 hover:-translate-y-1.5 transition-all duration-300">
+        <div class="w-12 h-12 rounded-xl bg-leaf-soft text-forest flex items-center justify-center mb-5 group-hover:bg-forest group-hover:text-harvest-gold transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="font-heading font-bold text-lg text-forest mb-2">Info &amp; Jadwal Distribusi</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">Dapatkan informasi terkini terkait jadwal pengiriman pupuk, masa tanam serentak, dan giliran air irigasi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Bagian Visual / Tentang Poktan (Split Layout) -->
+  <section class="py-16 sm:py-20 bg-white border-y border-emerald-900/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Sisi Kiri: Foto Petani Memupuk Padi -->
+        <div class="relative">
+          <div class="rounded-2xl overflow-hidden shadow-2xl shadow-forest/15">
+            <img 
+              src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=1000&q=80" 
+              alt="Petani Indonesia merawat dan memupuk tanaman padi hijau di sawah irigasi" 
+              class="w-full h-[380px] sm:h-[440px] object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+          <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -right-5 bg-forest text-white px-5 py-3.5 rounded-2xl shadow-xl">
+            <div class="w-10 h-10 rounded-full bg-harvest-gold/20 flex items-center justify-center text-harvest-gold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <p class="font-heading font-bold text-sm">Akuntabel &amp; Bebas Pungli</p>
+              <p class="text-xs text-emerald-200">Sesuai HET Resmi Pemerintah</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sisi Kanan: Cerita & Komitmen -->
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-leaf-bright">Tentang Poktan Maju Bersama</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-forest mt-2 mb-5 leading-tight">
+            Menjaga Amanah Tata Kelola Pupuk Bersubsidi untuk Ketahanan Pangan
+          </h2>
+          <p class="text-slate-600 leading-relaxed mb-5">
+            Kelompok Tani (Poktan) <strong>Maju Bersama</strong> hadir mengawal distribusi pupuk bersubsidi agar benar-benar diterima oleh petani yang berhak, sesuai Harga Eceran Tertinggi (HET), tepat waktu, dan tepat dosis.
+          </p>
+          <p class="text-slate-600 leading-relaxed mb-7">
+            Melalui digitalisasi monitoring TA 2027, seluruh anggota dapat memantau alokasi kuota secara terbuka, mencegah selisih pencatatan, dan memastikan lahan sawah irigasi kita menghasilkan panen raya yang maksimal.
+          </p>
+          <ul class="space-y-3 text-sm sm:text-base font-medium text-forest">
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-leaf-soft text-leaf-bright flex items-center justify-center text-xs font-bold">✓</span>
+              Transparansi penuh data alokasi e-RDKK per anggota
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-leaf-soft text-leaf-bright flex items-center justify-center text-xs font-bold">✓</span>
+              Bebas pungutan liar di luar ketentuan resmi
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-6 h-6 rounded-full bg-leaf-soft text-leaf-bright flex items-center justify-center text-xs font-bold">✓</span>
+              Didampingi langsung oleh Penyuluh Pertanian Lapangan (PPL)
+            </li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <p>&copy; 2027 <strong>Web Monitoring Pupuk Subsidi TA 2027</strong>. Seluruh hak cipta dilindungi.</p>
-      <p class="disclaimer">Sistem manajemen pendukung operasional kios dan pendataan independen.</p>
+  <!-- 6. Alur Penyaluran (Step-by-step Horizontal/Timeline) -->
+  <section id="alur" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-xs font-bold uppercase tracking-widest text-leaf-bright">Alur Penyaluran</span>
+      <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-forest mt-2 mb-4">4 Langkah Mudah Menebus Pupuk</h2>
+      <p class="text-slate-600">Proses cepat, jelas, dan tertib dari verifikasi hingga penerimaan bukti digital.</p>
+    </div>
+
+    <div class="relative">
+      <!-- Garis penghubung desktop -->
+      <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-leaf-soft via-leaf-bright/40 to-leaf-soft z-0"></div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+        <!-- Langkah 1 -->
+        <div class="text-center group">
+          <div class="w-20 h-20 mx-auto rounded-2xl bg-forest text-harvest-gold font-heading font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-forest/20 mb-5 group-hover:scale-110 transition-transform">
+            01
+          </div>
+          <h3 class="font-heading font-bold text-lg text-forest mb-2">Verifikasi Data RDKK</h3>
+          <p class="text-sm text-slate-600">Pastikan NIK dan luas lahan garapan Anda sudah terdaftar serta tervalidasi oleh pengurus Poktan.</p>
+        </div>
+
+        <!-- Langkah 2 -->
+        <div class="text-center group">
+          <div class="w-20 h-20 mx-auto rounded-2xl bg-leaf text-white font-heading font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-leaf/20 mb-5 group-hover:scale-110 transition-transform">
+            02
+          </div>
+          <h3 class="font-heading font-bold text-lg text-forest mb-2">Cek Alokasi di Aplikasi</h3>
+          <p class="text-sm text-slate-600">Buka aplikasi web untuk melihat sisa kuota pupuk dan ketersediaan stok di kios mitra resmi.</p>
+        </div>
+
+        <!-- Langkah 3 -->
+        <div class="text-center group">
+          <div class="w-20 h-20 mx-auto rounded-2xl bg-leaf-bright text-white font-heading font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-leaf-bright/20 mb-5 group-hover:scale-110 transition-transform">
+            03
+          </div>
+          <h3 class="font-heading font-bold text-lg text-forest mb-2">Kunjungi Kios Resmi</h3>
+          <p class="text-sm text-slate-600">Datang ke kios penyalur dengan membawa KTP asli atau Kartu Tani sesuai jadwal yang ditentukan.</p>
+        </div>
+
+        <!-- Langkah 4 -->
+        <div class="text-center group">
+          <div class="w-20 h-20 mx-auto rounded-2xl bg-harvest text-forest font-heading font-extrabold text-2xl flex items-center justify-center shadow-lg shadow-harvest/30 mb-5 group-hover:scale-110 transition-transform">
+            04
+          </div>
+          <h3 class="font-heading font-bold text-lg text-forest mb-2">Tebus &amp; Bukti Digital</h3>
+          <p class="text-sm text-slate-600">Lakukan pembayaran sesuai HET resmi dan terima nota/bukti penebusan digital yang tersimpan aman.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner CTA Tambahan -->
+    <div class="mt-20 rounded-3xl bg-gradient-to-br from-forest via-forest-light to-leaf p-8 sm:p-12 text-center shadow-2xl shadow-forest/20">
+      <h3 class="font-heading text-2xl sm:text-3xl font-extrabold text-white mb-3">Siap Mengecek Kuota Pupuk Anda Hari Ini?</h3>
+      <p class="text-emerald-100 max-w-xl mx-auto mb-7 text-sm sm:text-base">Masuk langsung ke sistem monitoring Poktan Maju Bersama untuk melihat status alokasi dan stok terkini.</p>
+      <a href="https://script.google.com/macros/s/AKfycbxWpePM3SgQFrTt93siA3COF1mXR3rgv0J6Fi4mAQg/dev" class="inline-flex items-center gap-2.5 bg-harvest-gold hover:bg-[#e0b857] text-forest font-heading font-bold px-8 py-4 rounded-xl shadow-lg hover:-translate-y-0.5 transition-all">
+        Masuk Aplikasi Sekarang
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 7. Footer -->
+  <footer id="kios" class="bg-forest-dark text-emerald-100/80 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Kolom 1: Logo & Deskripsi -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-harvest-gold">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20"/>
+                <path d="M12 18c-4.5-1-7-4.5-7-9 4.5 0 7 3.5 7 9Z"/>
+                <path d="M12 14c4.5-1 7-4.5 7-9-4.5 0-7 3.5-7 9Z"/>
+              </svg>
+            </div>
+            <span class="font-heading font-bold text-white text-lg">Poktan Maju Bersama</span>
+          </div>
+          <p class="text-sm leading-relaxed text-emerald-100/70">
+            Sistem web monitoring dan pendataan penyaluran pupuk bersubsidi TA 2027 yang transparan, akurat, dan berpihak pada kesejahteraan petani.
+          </p>
+        </div>
+
+        <!-- Kolom 2: Tautan Cepat -->
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Tautan Cepat</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#beranda" class="hover:text-harvest-gold transition-colors">Beranda</a></li>
+            <li><a href="#fitur" class="hover:text-harvest-gold transition-colors">Fitur Utama</a></li>
+            <li><a href="#alur" class="hover:text-harvest-gold transition-colors">Alur Penyaluran</a></li>
+            <li><a href="#statistik" class="hover:text-harvest-gold transition-colors">Statistik Poktan</a></li>
+            <li><a href="https://script.google.com/macros/s/AKfycbxWpePM3SgQFrTt93siA3COF1mXR3rgv0J6Fi4mAQg/dev" class="text-harvest-gold hover:underline">Masuk Aplikasi Web</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Kontak Pengurus & PPL -->
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Kontak Pengurus &amp; PPL</h4>
+          <ul class="space-y-2.5 text-sm text-emerald-100/75">
+            <li><strong class="text-white">Sekretariat:</strong> Desa Kelutan, Kec. Ngronggot, Kab. Nganjuk</li>
+            <li><strong class="text-white">Pengurus Poktan:</strong> 0821-4179-4791</li>
+            <li><strong class="text-white">Penyuluh (PPL):</strong> 0896-8397-9498</li>
+            <li><strong class="text-white">Email:</strong> poktanmajubersama.kelutan@gmail.com</li>
+          </ul>
+        </div>
+
+        <!-- Kolom 4: Jam Layanan Kios -->
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Jam Layanan Kios Resmi</h4>
+          <ul class="space-y-2.5 text-sm text-emerald-100/75">
+            <li class="flex justify-between"><span>Senin – Jumat</span> <span class="text-white font-medium">07.30 – 15.30 WIB</span></li>
+            <li class="flex justify-between"><span>Sabtu</span> <span class="text-white font-medium">08.00 – 13.00 WIB</span></li>
+            <li class="flex justify-between"><span>Minggu / Libur</span> <span class="text-harvest-gold font-medium">Tutup</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-200/60">
+        <p>&copy; 2027 <strong>Poktan Maju Bersama</strong>. Seluruh Hak Cipta Dilindungi.</p>
+        <p>Sistem Manajemen Pendukung Operasional Kios dan Pendataan Independen.</p>
+      </div>
     </div>
   </footer>
 
